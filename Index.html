@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLYHY - Premium Fashion Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 0.15em;
+            cursor: pointer;
+            color: #1a1a1a;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav-links a, .nav-links button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 400;
+        }
+
+        .nav-links a:hover, .nav-links button:hover {
+            color: #1a1a1a;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #1a5490;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f9f9f9 0%, #f0ede7 100%);
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .hero-content h1 {
+            font-size: 72px;
+            font-weight: 300;
+            margin-bottom: 30px;
+            letter-spacing: -1px;
+            color: #1a1a1a;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 50px;
+            font-weight: 300;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            padding: 16px 40px;
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            transition: background 0.3s;
+            border-radius: 4px;
+        }
+
+        .btn-primary:hover {
+            background: #333;
+        }
+
+        .btn-secondary {
+            padding: 16px 40px;
+            background: white;
+            color: #1a1a1a;
+            border: 2px solid #1a1a1a;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            transition: all 0.3s;
+            border-radius: 4px;
+        }
+
+        .btn-secondary:hover {
+            background: #1a1a1a;
+            color: white;
+        }
+
+        /* Products Section */
+        .products-section {
+            max-width: 1200px;
+            margin: 100px auto;
+            padding: 0 40px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 300;
+            margin-bottom: 50px;
+            text-align: center;
+            color: #1a1a1a;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background: white;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            font-size: 13px;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            border-color: #1a1a1a;
+            background: #1a1a1a;
+            color: white;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .product-card {
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            width: 100%;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #f0ede7 0%, #e8e4dc 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: 400;
+            margin-bottom: 8px;
+            color: #1a1a1a;
+        }
+
+        .product-fabric {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 12px;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-stock {
+            font-size: 11px;
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 40px;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .modal-header {
+            margin-bottom: 30px;
+        }
+
+        .modal-title {
+            font-size: 28px;
+            font-weight: 400;
+            margin-bottom: 8px;
+            color: #1a1a1a;
+        }
+
+        .modal-fabric {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .modal-price {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #1a1a1a;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .option-btn {
+            padding: 10px 16px;
+            border: 2px solid #ddd;
+            background: white;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+
+        .option-btn:hover {
+            border-color: #1a1a1a;
+        }
+
+        .option-btn.selected {
+            background: #1a1a1a;
+            color: white;
+            border-color: #1a1a1a;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 16px;
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+
+        .add-to-cart-btn:hover {
+            background: #333;
+        }
+
+        .trust-badges {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            font-size: 12px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            right: 0;
+            top: 0;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+            transform: translateX(100%);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.active {
+            transform: translateX(0);
+        }
+
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        .cart-items {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+        .cart-item-name {
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: #1a1a1a;
+        }
+
+        .cart-item-details {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 8px;
+        }
+
+        .cart-item-price {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            background: #f9f9f9;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 14px;
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .checkout-btn:hover {
+            background: #333;
+        }
+
+        /* Payment Modal */
+        .payment-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .payment-modal.active {
+            display: flex;
+        }
+
+        .payment-content {
+            background: white;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 100%;
+            padding: 30px;
+            position: relative;
+        }
+
+        .payment-title {
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 30px;
+            color: #1a1a1a;
+        }
+
+        .payment-method {
+            border: 2px solid #ddd;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-method:hover {
+            border-color: #1a1a1a;
+            background: #f9f9f9;
+        }
+
+        .payment-method.selected {
+            border-color: #1a5490;
+            background: #f0f5ff;
+        }
+
+        .payment-method-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+
+        .payment-method-details {
+            font-size: 13px;
+            color: #666;
+            background: #f5f5f5;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            padding: 8px 12px;
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .copy-btn:hover {
+            background: #333;
+        }
+
+        .copy-btn.copied {
+            background: #28a745;
+        }
+
+        .whatsapp-section {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .whatsapp-link {
+            display: inline-block;
+            background: #25d366;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        .whatsapp-link:hover {
+            background: #20ba58;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 60px 40px;
+            margin-top: 100px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-section a, .footer-section p {
+            font-size: 13px;
+            color: #ccc;
+            text-decoration: none;
+            margin-bottom: 10px;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 30px;
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .hero-content h1 {
+                font-size: 42px;
+            }
+
+            .products-section {
+                padding: 0 20px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+            }
+
+            .modal-content {
+                padding: 20px;
+            }
+
+            .footer-grid {
+                gap: 30px;
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo" onclick="showPage('home')">SLYHY</div>
+        <div class="nav-links">
+            <button onclick="showPage('shop')">Shop</button>
+            <button onclick="showPage('about')">About</button>
+            <button onclick="showPage('contact')">Contact</button>
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒
+                <div class="cart-count" id="cartCount" style="display: none;">0</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="homePage" class="page">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Quiet Luxury</h1>
+                <p>Premium men's fashion from CJ Dropshipping. No logos. No flash. Just impeccable style.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="showPage('shop')">SHOP NOW</button>
+                    <button class="btn-secondary" onclick="showPage('about')">LEARN MORE</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="products-section">
+            <h2 class="section-title">Best Sellers</h2>
+            <div class="products-grid" id="bestSellersGrid"></div>
+        </div>
+    </div>
+
+    <!-- Shop Page -->
+    <div id="shopPage" class="page hidden">
+        <div class="products-section">
+            <h2 class="section-title">Our Collection</h2>
+            <div class="filter-buttons" id="filterButtons"></div>
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="aboutPage" class="page hidden">
+        <div class="products-section">
+            <h2 class="section-title">About SLYHY</h2>
+            <div style="max-width: 600px; margin: 0 auto; font-size: 16px; line-height: 1.8; color: #666;">
+                <p style="margin-bottom: 20px;">
+                    SLYHY is a carefully curated collection for the modern man who understands that true luxury whispers rather than shouts. We source premium pieces from CJ Dropshipping and verified suppliers.
+                </p>
+                <p style="margin-bottom: 20px;">
+                    Every item is selected for its quality, timeless design, and ability to work in any setting. From boardroom to weekend, our pieces are investment-grade.
+                </p>
+                <h3 style="font-size: 20px; color: #1a1a1a; margin: 40px 0 20px 0;">Our Values</h3>
+                <ul style="list-style: none;">
+                    <li>✓ Quality First - Premium fabrics authenticated</li>
+                    <li>✓ Timeless Design - Pieces built to last</li>
+                    <li>✓ Transparency - Fair pricing always</li>
+                    <li>✓ Customer First - 7-day returns, 24/7 support</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contactPage" class="page hidden">
+        <div class="products-section">
+            <h2 class="section-title">Get in Touch</h2>
+            <div style="max-width: 600px; margin: 0 auto;">
+                <div style="background: #f9f9f9; padding: 40px; border-radius: 8px; text-align: center;">
+                    <h3 style="font-size: 20px; margin-bottom: 20px; color: #1a1a1a;">WhatsApp</h3>
+                    <a href="https://wa.me/917676962811" target="_blank" class="whatsapp-link">💬 Chat on WhatsApp</a>
+                    <p style="margin-top: 30px; font-size: 14px; color: #666;">
+                        Available 10 AM - 6 PM (Mon-Sat)<br>
+                        📧 hunclassic9@gmail.com
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <span>Your Cart</span>
+            <button class="close-btn" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">Your cart is empty</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotalPrice">₹0</span>
+            </div>
+            <button class="checkout-btn" onclick="openPaymentModal()">Proceed to Payment</button>
+            <p style="font-size: 12px; color: #999; text-align: center;">Free shipping on orders over ₹3000</p>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeProductModal()">×</button>
+            <div class="modal-header">
+                <div class="modal-title" id="modalProductName"></div>
+                <div class="modal-fabric" id="modalProductFabric"></div>
+                <div class="modal-price" id="modalProductPrice"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Choose Color</label>
+                <div class="options" id="colorOptions"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Choose Size</label>
+                <div class="options" id="sizeOptions"></div>
+            </div>
+
+            <button class="add-to-cart-btn" onclick="addToCartFromModal()">Add to Cart</button>
+
+            <div class="trust-badges">
+                ✓ Sourced from CJ Dropshipping<br>
+                ✓ 7-Day Returns | Fast Delivery (5-10 days)<br>
+                ✓ Secure Payment (UPI/Cards/COD)<br>
+                ✓ 24/7 WhatsApp Support
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="payment-modal" id="paymentModal">
+        <div class="payment-content">
+            <button class="close-btn" onclick="closePaymentModal()">×</button>
+            <div class="payment-title">Complete Payment</div>
+
+            <!-- UPI -->
+            <div class="payment-method" onclick="selectPaymentMethod('upi')">
+                <div class="payment-method-title">💳 UPI (Fastest)</div>
+                <div class="payment-method-details" id="upiDetails">hunclassic9@okaxis</div>
+                <button class="copy-btn" onclick="copyToClipboard('hunclassic9@okaxis', this)">Copy UPI</button>
+                <p style="font-size: 12px; color: #666; margin-top: 8px;">Open Google Pay/PhonePe → Send to this UPI ID</p>
+            </div>
+
+            <!-- Bank Transfer -->
+            <div class="payment-method" onclick="selectPaymentMethod('bank')">
+                <div class="payment-method-title">🏦 Bank Transfer</div>
+                <div style="font-size: 12px; color: #666; background: #f5f5f5; padding: 10px; border-radius: 4px; margin-bottom: 10px;">
+                    <strong>Account Holder:</strong> Hun Classic<br>
+                    <strong>Bank:</strong> State Bank of India<br>
+                    <strong>Account No:</strong> <span id="accountNumber">1234567890123456</span><br>
+                    <strong>IFSC:</strong> <span id="ifscCode">SBIN0001234</span>
+                </div>
+                <button class="copy-btn" onclick="copyToClipboard('1234567890123456', this)">Copy Account</button>
+            </div>
+
+            <!-- COD -->
+            <div class="payment-method" onclick="selectPaymentMethod('cod')">
+                <div class="payment-method-title">💵 Cash on Delivery</div>
+                <p style="font-size: 12px; color: #666;">Pay ₹50 extra when you receive. Max order: ₹5,000</p>
+            </div>
+
+            <div class="whatsapp-section">
+                <strong style="color: #155724;">After Payment:</strong>
+                <p style="font-size: 12px; color: #666; margin-top: 8px;">Send payment screenshot on WhatsApp</p>
+                <a href="https://wa.me/917676962811" target="_blank" class="whatsapp-link">💬 Send on WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h3>SLYHY</h3>
+                <p>Premium fashion from CJ Dropshipping.</p>
+                <p style="font-size: 12px; margin-top: 20px;">© 2024 SLYHY. All rights reserved.</p>
+            </div>
+            <div class="footer-section">
+                <h3>SHOP</h3>
+                <a href="#" onclick="showPage('shop')">All Products</a>
+                <a href="#" onclick="showPage('shop')">Men's Collection</a>
+                <a href="#" onclick="showPage('shop')">New Arrivals</a>
+            </div>
+            <div class="footer-section">
+                <h3>COMPANY</h3>
+                <a href="#" onclick="showPage('about')">About Us</a>
+                <a href="#" onclick="showPage('contact')">Contact</a>
+                <a href="#">Return Policy (7 Days)</a>
+            </div>
+            <div class="footer-section">
+                <h3>CONTACT</h3>
+                <a href="https://wa.me/917676962811" target="_blank">💬 WhatsApp: +91 7676962811</a>
+                <a href="mailto:hunclassic9@gmail.com">📧 hunclassic9@gmail.com</a>
+                <a href="#">🕐 10 AM - 6 PM (Mon-Sat)</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Products Database
+        const products = [
+            {
+                id: 1,
+                name: "Premium Linen Oversized Shirt",
+                fabric: "100% Pure Linen",
+                price: 699,
+                supplierPrice: 450,
+                emoji: "👔",
+                colors: ["Off-white", "Natural", "Light Pink", "Sage Green", "Cream"],
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                category: "shirts",
+                featured: true
+            },
+            {
+                id: 2,
+                name: "Striped Cotton Oxford Shirt",
+                fabric: "100% Premium Cotton",
+                price: 599,
+                supplierPrice: 380,
+                emoji: "🎨",
+                colors: ["Navy + White", "Beige + White", "Grey + White"],
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                category: "shirts",
+                featured: true
+            },
+            {
+                id: 3,
+                name: "Pastel Linen Shirt",
+                fabric: "Linen-Cotton Blend",
+                price: 799,
+                supplierPrice: 520,
+                emoji: "✨",
+                colors: ["Pale Blue", "Pale Pink", "Cream", "Sage Green"],
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                category: "shirts",
+                featured: true
+            },
+            {
+                id: 4,
+                name: "White Linen Essentials Shirt",
+                fabric: "100% Irish Linen",
+                price: 849,
+                supplierPrice: 550,
+                emoji: "👕",
+                colors: ["Bright White", "Off-white", "Cream"],
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                category: "shirts",
+                featured: false
+            },
+            {
+                id: 5,
+                name: "Minimalist Henley Shirt",
+                fabric: "Premium Cotton Jersey",
+                price: 599,
+                supplierPrice: 320,
+                emoji: "🎯",
+                colors: ["Black", "Navy", "Cream", "Sage"],
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                category: "shirts",
+                featured: false
+            },
+            {
+                id: 6,
+                name: "Vintage Wash Cotton Shirt",
+                fabric: "Vintage-Wash Cotton",
+                price: 699,
+                supplierPrice: 450,
+                emoji: "🌾",
+                colors: ["Aged White", "Stone Grey", "Soft Blue"],
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                category: "shirts",
+                featured: false
+            },
+            {
+                id: 7,
+                name: "Tailored Wool Trousers",
+                fabric: "Wool-Cotton Blend",
+                price: 999,
+                supplierPrice: 680,
+                emoji: "🩳",
+                colors: ["Navy", "Charcoal Grey", "Beige", "Black"],
+                sizes: ["28", "30", "32", "34", "36"],
+                category: "pants",
+                featured: true
+            },
+            {
+                id: 8,
+                name: "Korean-Style Tapered Pants",
+                fabric: "98% Cotton, 2% Spandex",
+                price: 849,
+                supplierPrice: 550,
+                emoji: "👖",
+                colors: ["Off-white", "Light Grey", "Navy", "Khaki"],
+                sizes: ["28", "30", "32", "34", "36"],
+                category: "pants",
+                featured: true
+            },
+            {
+                id: 9,
+                name: "Relaxed Linen Trousers",
+                fabric: "100% Pure Linen",
+                price: 899,
+                supplierPrice: 620,
+                emoji: "🩴",
+                colors: ["Natural", "Sand", "Sage Green", "Off-white"],
+                sizes: ["28", "30", "32", "34", "36"],
+                category: "pants",
+                featured: true
+            },
+            {
+                id: 10,
+                name: "Formal Black Trousers",
+                fabric: "Wool Blend",
+                price: 899,
+                supplierPrice: 600,
+                emoji: "🎩",
+                colors: ["Jet Black", "Charcoal"],
+                sizes: ["28", "30", "32", "34", "36"],
+                category: "pants",
+                featured: false
+            },
+            {
+                id: 11,
+                name: "Casual Chino Pants",
+                fabric: "98% Cotton, 2% Spandex",
+                price: 699,
+                supplierPrice: 420,
+                emoji: "🧵",
+                colors: ["Khaki", "Navy", "Olive", "Stone"],
+                sizes: ["28", "30", "32", "34", "36"],
+                category: "pants",
+                featured: false
+            },
+            {
+                id: 12,
+                name: "Vintage Wash Denim Jeans",
+                fabric: "100% Japanese Denim",
+                price: 899,
+                supplierPrice: 580,
+                emoji: "👖",
+                colors: ["Light Wash", "Medium Wash", "Dark Wash", "Black"],
+                sizes: ["28", "30", "32", "34", "36"],
+                category: "pants",
+                featured: false
+            }
+        ];
+
+        let cart = [];
+        let selectedProduct = null;
+        let selectedColor = null;
+        let selectedSize = null;
+        let currentFilter = "all";
+
+        // Initialize
+        function init() {
+            renderBestSellers();
+            renderShop();
+            renderFilterButtons();
+        }
+
+        // Render Functions
+        function renderBestSellers() {
+            const bestSellers = products.filter(p => p.featured);
+            const grid = document.getElementById('bestSellersGrid');
+            grid.innerHTML = bestSellers.map(product => createProductCard(product)).join('');
+        }
+
+        function renderShop() {
+            const filtered = currentFilter === 'all' 
+                ? products 
+                : products.filter(p => p.category === currentFilter);
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = filtered.map(product => createProductCard(product)).join('');
+        }
+
+        function createProductCard(product) {
+            return `
+                <div class="product-card" onclick="openProductModal(${product.id})">
+                    <div class="product-image">${product.emoji}</div>
+                    <div class="product-name">${product.name}</div>
+                    <div class="product-fabric">${product.fabric}</div>
+                    <div class="product-price">
+                        <span>₹${product.price}</span>
+                        <span class="product-stock">In Stock</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderFilterButtons() {
+            const buttons = document.getElementById('filterButtons');
+            buttons.innerHTML = `
+                <button class="filter-btn active" onclick="filterProducts('all')">All</button>
+                <button class="filter-btn" onclick="filterProducts('shirts')">Shirts</button>
+                <button class="filter-btn" onclick="filterProducts('pants')">Pants</button>
+            `;
+        }
+
+        // Page Navigation
+        function showPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+            document.getElementById(page + 'Page').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        // Filter
+        function filterProducts(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderShop();
+        }
+
+        // Product Modal
+        function openProductModal(productId) {
+            selectedProduct = products.find(p => p.id === productId);
+            selectedColor = null;
+            selectedSize = null;
+
+            document.getElementById('modalProductName').textContent = selectedProduct.name;
+            document.getElementById('modalProductFabric').textContent = selectedProduct.fabric;
+            document.getElementById('modalProductPrice').textContent = '₹' + selectedProduct.price;
+
+            document.getElementById('colorOptions').innerHTML = selectedProduct.colors
+                .map(color => `<button class="option-btn" onclick="selectColor('${color}')">${color}</button>`)
+                .join('');
+
+            document.getElementById('sizeOptions').innerHTML = selectedProduct.sizes
+                .map(size => `<button class="option-btn" onclick="selectSize('${size}')">${size}</button>`)
+                .join('');
+
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.remove('active');
+        }
+
+        function selectColor(color) {
+            selectedColor = color;
+            document.querySelectorAll('#colorOptions .option-btn').forEach(btn => {
+                btn.classList.remove('selected');
+                if (btn.textContent === color) btn.classList.add('selected');
+            });
+        }
+
+        function selectSize(size) {
+            selectedSize = size;
+            document.querySelectorAll('#sizeOptions .option-btn').forEach(btn => {
+                btn.classList.remove('selected');
+                if (btn.textContent === size) btn.classList.add('selected');
+            });
+        }
+
+        function addToCartFromModal() {
+            if (!selectedColor || !selectedSize) {
+                alert('Please select color and size');
+                return;
+            }
+
+            const cartItem = {
+                id: selectedProduct.id,
+                name: selectedProduct.name,
+                price: selectedProduct.price,
+                emoji: selectedProduct.emoji,
+                color: selectedColor,
+                size: selectedSize,
+                cartId: `${selectedProduct.id}-${selectedColor}-${selectedSize}`
+            };
+
+            cart.push(cartItem);
+            updateCart();
+            closeProductModal();
+            alert('✅ Added to cart!');
+        }
+
+        // Cart
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('active');
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartCount = document.getElementById('cartCount');
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="cart-empty">Your cart is empty</div>';
+                cartCount.style.display = 'none';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-name">${item.emoji} ${item.name}</div>
+                        <div class="cart-item-details">${item.color} | Size ${item.size}</div>
+                        <div class="cart-item-price">₹${item.price}</div>
+                    </div>
+                `).join('');
+                cartCount.textContent = cart.length;
+                cartCount.style.display = 'flex';
+            }
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById('cartTotalPrice').textContent = '₹' + total;
+        }
+
+        // Payment Modal
+        function openPaymentModal() {
+            if (cart.length === 0) {
+                alert('Your cart is empty');
+                return;
+            }
+            document.getElementById('paymentModal').classList.add('active');
+        }
+
+        function closePaymentModal() {
+            document.getElementById('paymentModal').classList.remove('active');
+        }
+
+        function selectPaymentMethod(method) {
+            document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+        }
+
+        function copyToClipboard(text, button) {
+            navigator.clipboard.writeText(text);
+            button.textContent = 'Copied! ✓';
+            button.classList.add('copied');
+            setTimeout(() => {
+                button.textContent = button.textContent.includes('Account') ? 'Copy Account' : 'Copy UPI';
+                button.classList.remove('copied');
+            }, 2000);
+        }
+
+        // Initialize on load
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
