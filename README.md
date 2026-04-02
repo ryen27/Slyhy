@@ -1,2 +1,1 @@
-# Slyhy
-Shops
+slyhy-store-complete.html
